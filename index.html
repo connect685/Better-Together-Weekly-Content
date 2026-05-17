@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Better Together — Weekly Content Prompt</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --pink: #E8A0BF;
+    --pink-light: #F5D5E5;
+    --pink-soft: #FDF2F8;
+    --gold: #C9A96E;
+    --gold-light: #E8D5A8;
+    --black: #1A1A1A;
+    --white: #FEFEFE;
+    --off-white: #FAF7F5;
+    --grey: #6B6B6B;
+    --grey-light: #E5E5E5;
+  }
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: linear-gradient(168deg, var(--off-white) 0%, var(--pink-soft) 50%, var(--off-white) 100%);
+    min-height: 100vh;
+  }
+  .header {
+    background: var(--black);
+    padding: 32px 24px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(232,160,191,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(201,169,110,0.06) 0%, transparent 60%);
+  }
+  .header-sub {
+    font-family: 'DM Sans', Helvetica, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.2;
+    position: relative;
+  }
+  .header-tagline {
+    font-family: 'DM Sans', Helvetica, sans-serif;
+    font-size: 12px;
+    color: var(--pink);
+    position: relative;
+    font-weight: 400;
+  }
+  .container {
+    padding: 24px 20px 40px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .step-section { margin-bottom: 28px; }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .step-badge {
+    font-family: 'DM Sans', Helvetica, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,169,110,0.09);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .step-title {
+    font-family: 'DM Sans', Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--black);
+  }
+  .step-title .optional {
+    color: var(--grey);
+    font-weight: 400;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-family: 'DM Sans', Helvetica, sans-serif;
+    font-size: 12px;
+    padding: 10px 16px;
+    border-radius: 28px;
+    border: 1px solid var(--grey-light);
+    background: var(--white);
+    color: var(--grey);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 400;
+    outline: none;
+  }
+  .pill:hover { border-color: var(--gold-light); }
+  .pill.active-gold {
+    border: 2px solid var(--gold);
+    background: rgba(201,169,110,0.07);
+    color: var(--black);
+    font-weight: 600;
+  }
+  .pill.active-pink {
+    border: 2px solid var(--pink);
+    background: rgba(232,160,191,0.08);
+    color: var(--black);
+    font-weight: 600;
+  }
+  .example-text {
+    font-family: 'DM Sans', Helvetica, sans-serif;
+    font-size: 11px;
+    color: var(--grey);
+    margin-top: 10px;
+    font-style: italic;
+    padding-left: 4px;
+  }
+  .text-input {
+    width: 100%;
+    font-family: 'DM Sans', Helvetica, sans-serif;
+    font-size: 13px;
+    padding: 14px 18px;
+    border: 1px solid var(--grey-light);
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--black);
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .text-input:focus { border-color: var(--pink); }
+  .text-input::placeholder { color: #b0b0b0; }
+  .generate-btn {
+    width: 100%;
+    font-family: 'DM Sans', Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 16px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, var(--black) 0%, #2a2a2a 100%);
+    color: var(--white);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .generate-btn:disabled {
+    background: var(--grey-light);
+    color: var(--grey);
+    cursor: not-allowed;
+  }
+  .generate-btn:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(26,26,26,0.2);
+  }
+  .output-box {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid var(--gold-light);
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(232,160,191,0.08);
+    display: none;
+  }
+  .output-box.visible { display: block; }
+  .output-header {
+    background: linear-gradient(135deg, var(--black) 0%, #2a2a2a 100%);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .output-label {
+    font-family: 'DM Sans', Helvetica, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .copy-btn {
+    font-family: 'DM Sans', Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .copy-btn.copied {
+    background: var(--gold);
+    color: var(--black);
+  }
+  .output-content {
+    font-family: 'DM Sans', Helvetica, sans-serif;
+    font-size: 12px;
+    line-height: 1.75;
+    color: var(--black);
+    padding: 20px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  .tip-box {
+    margin-top: 28px;
+    padding: 16px 20px;
+    background: rgba(201,169,110,0.06);
+    border-radius: 12px;
+    border-left: 3px solid var(--gold);
+  }
+  .tip-box p {
+    font-family: 'DM Sans', Helvetica, sans-serif;
+    font-size: 12px;
+    color: var(--grey);
+    line-height: 1.7;
+  }
+  .tip-box strong { color: var(--black); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p class="header-sub">Better Together</p>
+  <h1>Weekly Content Prompt</h1>
+  <p class="header-tagline">One theme. One batch. One week — done.</p>
+</div>
+
+<div class="container">
+
+  <!-- Step 1: Pillar -->
+  <div class="step-section">
+    <div class="step-header">
+      <span class="step-badge">Step 1</span>
+      <span class="step-title">Pick your content pillar</span>
+    </div>
+    <div class="pills" id="pillar-pills"></div>
+    <p class="example-text" id="pillar-example" style="display:none;"></p>
+  </div>
+
+  <!-- Step 2: Topic -->
+  <div class="step-section">
+    <div class="step-header">
+      <span class="step-badge">Step 2</span>
+      <span class="step-title">Enter your weekly topic</span>
+    </div>
+    <input class="text-input" id="topic-input" type="text" placeholder="e.g., How to create your first digital product with AI">
+  </div>
+
+  <!-- Step 3: Content Types -->
+  <div class="step-section">
+    <div class="step-header">
+      <span class="step-badge">Step 3</span>
+      <span class="step-title">What content do you need?</span>
+    </div>
+    <div class="pills" id="type-pills"></div>
+  </div>
+
+  <!-- Step 4: Product -->
+  <div class="step-section" style="margin-bottom:32px;">
+    <div class="step-header">
+      <span class="step-badge">Step 4</span>
+      <span class="step-title">Product or offer to soft-sell <span class="optional">(optional)</span></span>
+    </div>
+    <input class="text-input" id="product-input" type="text" placeholder="e.g., Just Prompt It workflow bundle">
+  </div>
+
+  <!-- Generate -->
+  <button class="generate-btn" id="generate-btn" disabled>✨ Build My Prompt</button>
+
+  <!-- Output -->
+  <div class="output-box" id="output-box">
+    <div class="output-header">
+      <span class="output-label">Your Prompt — Ready to Copy</span>
+      <button class="copy-btn" id="copy-btn">Copy</button>
+    </div>
+    <pre class="output-content" id="output-content"></pre>
+  </div>
+
+  <!-- Tip -->
+  <div class="tip-box">
+    <p><strong>💡 How to use:</strong> Fill in the steps above, hit "Build My Prompt," then copy and paste the prompt directly into ChatGPT or Claude. Your entire week of content comes back in one response. Repeat weekly — same process, different topic.</p>
+  </div>
+
+</div>
+
+<script>
+const pillars = [
+  { id: "ai-workflows", label: "AI Workflows", emoji: "⚙️", example: "How to use ChatGPT to plan your entire week" },
+  { id: "digital-products", label: "Digital Products", emoji: "📦", example: "Turn your knowledge into a sellable PDF guide" },
+  { id: "prompting", label: "Prompting & AI Images", emoji: "✨", example: "Write prompts that actually give you usable results" },
+  { id: "content", label: "Content Creation", emoji: "🎬", example: "Batch a week of reels in one sitting" },
+  { id: "mindset", label: "Mindset & Confidence", emoji: "💗", example: "You don't have to have it all figured out to start" },
+  { id: "community", label: "Community & Accountability", emoji: "👯‍♀️", example: "What I learned from showing up even when I didn't feel ready" },
+];
+
+const contentTypes = [
+  { id: "captions", label: "Captions", count: "3–5" },
+  { id: "reels", label: "Reel Scripts", count: "2" },
+  { id: "carousel", label: "Carousel Post", count: "1" },
+  { id: "softsell", label: "Soft-Sell Post", count: "1" },
+  { id: "story", label: "Story Prompts", count: "3" },
+];
+
+let selectedPillar = null;
+let selectedTypes = new Set(["captions", "reels", "carousel", "softsell"]);
+
+// Render pillar pills
+const pillarContainer = document.getElementById("pillar-pills");
+pillars.forEach(p => {
+  const btn = document.createElement("button");
+  btn.className = "pill";
+  btn.textContent = p.emoji + " " + p.label;
+  btn.dataset.id = p.id;
+  btn.addEventListener("click", () => {
+    selectedPillar = p.id;
+    document.querySelectorAll("#pillar-pills .pill").forEach(b => b.classList.remove("active-gold"));
+    btn.classList.add("active-gold");
+    const ex = document.getElementById("pillar-example");
+    ex.textContent = 'Example topic: "' + p.example + '"';
+    ex.style.display = "block";
+    hideOutput();
+    updateBtn();
+  });
+  pillarContainer.appendChild(btn);
+});
+
+// Render type pills
+const typeContainer = document.getElementById("type-pills");
+contentTypes.forEach(t => {
+  const btn = document.createElement("button");
+  btn.className = "pill" + (selectedTypes.has(t.id) ? " active-pink" : "");
+  btn.textContent = (selectedTypes.has(t.id) ? "✓ " : "") + t.count + " " + t.label;
+  btn.dataset.id = t.id;
+  btn.addEventListener("click", () => {
+    if (selectedTypes.has(t.id)) {
+      selectedTypes.delete(t.id);
+      btn.classList.remove("active-pink");
+      btn.textContent = t.count + " " + t.label;
+    } else {
+      selectedTypes.add(t.id);
+      btn.classList.add("active-pink");
+      btn.textContent = "✓ " + t.count + " " + t.label;
+    }
+    hideOutput();
+  });
+  typeContainer.appendChild(btn);
+});
+
+const topicInput = document.getElementById("topic-input");
+const productInput = document.getElementById("product-input");
+const generateBtn = document.getElementById("generate-btn");
+const outputBox = document.getElementById("output-box");
+const outputContent = document.getElementById("output-content");
+const copyBtn = document.getElementById("copy-btn");
+
+topicInput.addEventListener("input", () => { hideOutput(); updateBtn(); });
+productInput.addEventListener("input", () => { hideOutput(); });
+
+function updateBtn() {
+  generateBtn.disabled = !selectedPillar || !topicInput.value.trim();
+}
+
+function hideOutput() {
+  outputBox.classList.remove("visible");
+}
+
+function buildPrompt() {
+  const pillar = pillars.find(p => p.id === selectedPillar);
+  const topic = topicInput.value.trim();
+  const product = productInput.value.trim();
+
+  const typeList = Array.from(selectedTypes).map(id => {
+    const t = contentTypes.find(c => c.id === id);
+    return t ? "- " + t.count + " " + t.label : "";
+  }).filter(Boolean).join("\n");
+
+  const productLine = product
+    ? '\nOne of the posts should be a soft-sell post that naturally leads into my product/offer: "' + product + '". Do not make it sound salesy. Make it feel like a recommendation from a friend.\n'
+    : "";
+
+  return 'You are a social media content strategist for a brand called Better Together, founded by Tyrunsia. The brand helps women entrepreneurs use AI to turn their ideas into workflows, digital products, and content they can actually sell.\n\nBRAND VOICE:\n- Warm, direct, encouraging, strategic, faith-centered, no fluff\n- Speaks like a trusted big sister who knows business\n- Uses phrases like: "Hey Friend," "Stop sitting on your ideas," "You are not behind," "Let AI help you build it," "Use what\'s already in your hands"\n- Tone is motivating and simple — never robotic, never condescending\n- Blends soft feminine energy with practical business strategy\n\nAUDIENCE:\n- Women entrepreneurs, digital product creators, crafters transitioning online, beginners using AI and Canva\n- They are not lazy — they are overwhelmed\n- They need direction, not more random information\n- They want results AND someone who understands them\n\nTHIS WEEK\'S CONTENT PILLAR: ' + (pillar ? pillar.label : "[Choose a pillar]") + '\nTHIS WEEK\'S TOPIC: ' + (topic || "[Enter your weekly topic]") + '\n\nCONTENT TO CREATE:\n' + (typeList || "- 3–5 Captions\n- 2 Reel Scripts\n- 1 Carousel Post\n- 1 Soft-Sell Post") + '\n' + productLine + '\nFORMATTING RULES:\n1. Every caption must start with a strong hook (first line that stops the scroll)\n2. Keep captions between 50–150 words\n3. End each caption with a clear CTA (save, share, comment, follow, or link in bio)\n4. For reel scripts, include: Hook (first 3 seconds), talking points, and a closing CTA\n5. For carousels, provide the text for each slide (5–7 slides)\n6. Use line breaks for readability — no long paragraphs\n7. Include 3–5 relevant hashtags per post\n8. Mix educational, personal/relatable, and actionable content\n\nWrite all content in Tyrunsia\'s voice. Make it sound human, warm, and real — not like AI wrote it.';
+}
+
+generateBtn.addEventListener("click", () => {
+  outputContent.textContent = buildPrompt();
+  outputBox.classList.add("visible");
+  outputBox.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+copyBtn.addEventListener("click", () => {
+  navigator.clipboard.writeText(buildPrompt()).then(() => {
+    copyBtn.textContent = "✓ Copied!";
+    copyBtn.classList.add("copied");
+    setTimeout(() => {
+      copyBtn.textContent = "Copy";
+      copyBtn.classList.remove("copied");
+    }, 2500);
+  });
+});
+</script>
+</body>
+</html>
